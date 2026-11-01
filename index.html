@@ -20,7 +20,9 @@ h1,h2,h3,.px{font-family:"Press Start 2P","Courier New",monospace;font-weight:40
 section{margin-top:56px}
 a{color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:18px 0}
+header.wrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:4px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:12px 0}
 nav b{font-size:14px}nav b i{color:var(--red);font-style:normal}
 .menu{display:flex;flex-wrap:wrap;gap:10px}
 .menu a{font:10px "Press Start 2P","Courier New",monospace;text-decoration:none;color:#14143a;background:var(--gold);border:3px solid var(--line);box-shadow:3px 3px 0 var(--sh);padding:9px 11px}
@@ -86,7 +88,7 @@ dd{margin:0}dd.win{font-size:20px;font-weight:700;color:var(--green)}
 #cs{font-size:14px;margin:12px 0 0}
 footer.wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:28px 18px 50px;font-size:14px;color:var(--dim)}
 @media (max-width:780px){.hero,.split{grid-template-columns:1fr}}
-@media (max-width:520px){body{font-size:17px}.avatar img{width:88px}.who{gap:14px}.job{display:block}.job em{display:block;margin-top:6px}}
+@media (max-width:520px){nav b{display:none}.menu{gap:8px}.menu a{padding:8px 9px;font-size:9px}body{font-size:17px}.avatar img{width:88px}.who{gap:14px}.job{display:block}.job em{display:block;margin-top:6px}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}.marq{overflow-x:auto}html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -127,9 +129,9 @@ footer.wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;pa
 <div class="box"><p class="px">01 / DECISIONING</p><h3>Rules &amp; models</h3><p>Rules, positive user logic and machine-learning models built around payment behaviour and merchant context, backtested before they go live.</p><div class="chips"><span>Unit21</span><span>Forter</span><span>DataVisor</span></div></div>
 <div class="box"><p class="px">02 / INVESTIGATION</p><h3>Pattern hunting</h3><p>Large datasets, past cases and live alerts, mined for anomalies, emerging patterns and leads worth acting on.</p><div class="chips"><span>SQL</span><span>Python</span><span>Athena</span></div></div>
 <div class="box"><p class="px">03 / AUTOMATION</p><h3>AI &amp; workflow design</h3><p>Less repetitive investigation and reporting work, through more useful and consistent workflows.</p><div class="chips"><span>Claude</span><span>Apps Script</span><span>Power Automate</span></div></div>
-<div class="box"><p class="px">04 / PAYMENTS</p><h3>Scheme compliance</h3><p>Card scheme fraud and chargeback programmes, including Visa monitoring requirements, plus regulatory reporting.</p><div class="chips"><span>Chargebacks</span><span>Visa monitoring</span><span>CBN</span><span>NIBSS</span></div></div>
-<div class="box"><p class="px">05 / INTELLIGENCE</p><h3>Making risk legible</h3><p>Risk signals turned into dashboards, KRIs, practical SOPs and training people can act on.</p><div class="chips"><span>Power BI</span><span>KRIs</span><span>Training</span></div></div>
-<div class="box"><p class="px">06 / PROBLEM SOLVING</p><h3>Build, test, improve</h3><p>Analytical thinking plus AI-assisted building, to turn ambiguous problems into usable tools.</p><div class="chips"><span>AI-assisted</span><span>Iteration</span><span>Product thinking</span></div></div>
+<div class="box"><p class="px">04 / CARD SCHEMES</p><h3>Fraud &amp; chargeback programmes</h3><p>Card scheme fraud monitoring and chargeback programmes, from threshold monitoring to remediation plans, including Visa monitoring requirements and US acquiring flows.</p><div class="chips"><span>Visa monitoring</span><span>Chargebacks</span><span>Remediation</span></div></div>
+<div class="box"><p class="px">05 / REGULATORY</p><h3>Local regulatory compliance</h3><p>Fraud regulatory reporting to Nigerian regulators, supported by risk registers, KRIs, SOPs and incident escalation.</p><div class="chips"><span>CBN</span><span>NIBSS</span><span>Risk registers</span><span>KRIs</span></div></div>
+<div class="box"><p class="px">06 / INTELLIGENCE</p><h3>Making risk legible</h3><p>Risk signals turned into dashboards, KRIs, practical SOPs and training people can act on.</p><div class="chips"><span>Power BI</span><span>SOPs</span><span>Training</span></div></div>
 </div></section>
 
 <section id="work"><h2>BOSS FIGHTS</h2>
@@ -255,7 +257,9 @@ document.getElementById('copy').addEventListener('click',async()=>{const s=docum
 function finish(){won=true;$('winStat').textContent=saved+' fraud saved · '+leaked+' leaked · '+fp+' false positive'+(fp===1?'':'s');$('winRes').textContent=RESULTS[Math.floor(Math.random()*RESULTS.length)];const w=$('win');w.hidden=false;w.focus()}
 $('again').addEventListener('click',()=>{won=false;$('win').hidden=true;reset();go()});
 {const L=[...document.querySelectorAll('.menu a')],T=L.map(a=>document.querySelector(a.hash));
-if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(l=>l.removeAttribute('aria-current'));L[T.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-40% 0px -55% 0px'});T.forEach(t=>io.observe(t))}}
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(l=>l.removeAttribute('aria-current'));L[T.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-40% 0px -55% 0px'});T.forEach(t=>io.observe(t))}
+addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){L.forEach(l=>l.removeAttribute('aria-current'));L[L.length-1].setAttribute('aria-current','true')}},{passive:true})}
+{const h=document.querySelector('header'),f=()=>document.documentElement.style.scrollPaddingTop=(h.offsetHeight+14)+'px';f();addEventListener('resize',f)}
 reset();go();
 })();
 </script>
