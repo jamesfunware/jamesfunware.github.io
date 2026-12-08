@@ -300,7 +300,7 @@ const say=(t,px,py,col,coin)=>pop.push({t,x:Math.max(66,Math.min(W-66,px)),y:py,
 function reset(){pl={x:80,y:0,v:0,w:36,h:42};E=[];B=[{x:300,y:140,s:38,hit:false}];pop=[];saved=leaked=fp=0;hinted=false;found=new Set();wi=0;el=0;spawnT=1.2;blkT=5;hurt=0;boss=null;pwM=pwS=pwV=0;jbuf=0;held=false;hud()}
 function sprS(rows,px,py,sc){rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const k=r[i];if(k!=='.'){x.fillStyle=P[k];x.fillRect(Math.round(px+i*sc),Math.round(py+j*sc),sc,sc)}}})}
 const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
-const GC='';
+const GC='https://jamesfunware.goatcounter.com/count';
 if(GC){const t=document.createElement('script');t.async=true;t.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';t.src='//gc.zgo.at/count.js';document.head.appendChild(t)}
 const track=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
 function spr(rows,px,py){rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const k=r[i];if(k!=='.'){x.fillStyle=P[k];x.fillRect(Math.round(px+i*S),Math.round(py+j*S),S,S)}}})}
